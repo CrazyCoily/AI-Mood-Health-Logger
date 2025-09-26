@@ -14,7 +14,7 @@ app = FastAPI()
 
 
 
-# /classify
+# /api
 class UserInput(BaseModel):
     input: str
 
@@ -23,10 +23,11 @@ def process_input(user_input: UserInput):
     # later: call your ai_router / dopamine logger here
     return {"output": f"AI got your message: {user_input.input}"}
 
-# /api
+# /classify
 class EventRequest(BaseModel):
     event: str
 
+print("Raw LLM output:", response)
 
 
 @app.post("/classify")
