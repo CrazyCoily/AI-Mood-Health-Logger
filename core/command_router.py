@@ -1,26 +1,15 @@
-from tool_function_registry import function_registry, call_function
+from tool_ai_router import classify_event, generate_personality_reply
+from memory import save_event, load_logs
 
-def determine_manual_command(user_input):
-    lowered_input = user_input.lower().strip()
-    print(f"[DEBUG] Registered commands: {list(function_registry.keys())}")
-    print(f"[DEBUG] User input: '{lowered_input}'")
+def handle_command(cmd: str, args: str):
+    if cmd == "log":
+        classification = classify_event(args)
+        save_event(args, classification)
+        return f"Logged: {args} → {classification}"
 
-    for command in function_registry:
-        if lowered_input.startswith(command.replace("_", " ")):
-            arg = user_input[len(command):].strip()
-            return command, arg
+    elif cmd == "view":
+        logs = load_logs()
+        return "\n".join([f"{l['timestamp']} - {l['event']} ({l['classification']})" for l in logs])
 
-
-    return None, None
-
-
-def route_command(user_input):
-    command, arg = determine_manual_command(user_input)
-    if command:
-        try:
-            result = call_function(command, arg) if arg else call_function(command)
-            return result
-        except Exception as e:
-            return f"[❌] Error in command '{command}': {e}"
     else:
-        return "🤔 Unknown command. Type `/help` or check spelling."
+        return "Unknown command. Use: log <event> | view"
