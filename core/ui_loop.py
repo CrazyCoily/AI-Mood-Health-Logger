@@ -1,4 +1,4 @@
-from command_router import handle_command
+from core.command_router import handle_command
 
 def run_ui():
     print("AI Dopamine Logger (type 'exit' to quit)")
