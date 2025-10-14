@@ -1,7 +1,8 @@
 from core.command_router import handle_command
 
 def run_ui():
-    print("AI Dopamine Logger (type 'exit' to quit)")
+    print("\n👋 Welcome to HeAIth.")
+    print("\n🧠 Loading your memory...")
     while True:
         user_input = input("> ").strip()
         if user_input.lower() in ["exit", "quit"]:
